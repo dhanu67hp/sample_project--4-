@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 360px; margin: auto;">
+  <h2>Login</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Login</button>
+  </form>
+  {% if form.errors %}
+  <div style="color: red; margin-top: 8px;">Invalid credentials, try again.</div>
+  {% endif %}
+</div>
+{% endblock %}

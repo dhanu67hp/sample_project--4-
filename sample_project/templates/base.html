@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee App</title>
+    <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Employee Data Application</h1>
+        <nav>
+            <a href="{% url 'employee_list' %}">Home</a>
+            <a href="{% url 'add_employee' %}">Add Employee</a>
+            {% if user.is_authenticated %}
+                <span class="user-info">Welcome {{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            {% else %}
+                <a class="login-btn" href="{% url 'login' %}">Login</a>
+            {% endif %}
+        </nav>
+    </header>
+    <div>
+        {% block content %}
+        {% endblock %}
+    </div>
+    
+</body>
+</html>
